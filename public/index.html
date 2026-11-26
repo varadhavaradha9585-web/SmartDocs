@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartDocs</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="logo">📄 SmartDocs</span><span><span id="who" style="margin-right:10px"></span><button id="reidx" class="hide" onclick="reindex()">Re-index</button> <button onclick="logout()">Logout</button></span></header>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="layout">
+    <aside style="display:grid;gap:16px;align-content:start">
+      <div class="card side"><b>Categories</b><div style="height:8px"></div><div id="cats"></div>
+        <button id="favbtn" onclick="toggleFav()"><span>⭐ Favorites</span><span id="favn">0</span></button></div>
+      <div class="card"><b>Recent activity</b><div id="act" class="mu" style="margin-top:8px"></div></div>
+    </aside>
+    <main style="display:grid;gap:16px;align-content:start">
+      <div class="card"><div id="drop">⬆️ Drag &amp; drop files here — <span class="mu">txt, md, csv, json, log, html, xml, <b>docx</b></span><br><br>
+        <input type="file" id="file" multiple class="hide" onchange="upload(this.files)">
+        <button onclick="file.click()">Choose files</button>
+        <select id="ucat"><option value="Auto">✨ Auto-detect category</option><option>Finance</option><option>Legal</option><option>Technical</option><option>HR</option><option>General</option></select>
+        <div id="uerr" class="err"></div></div></div>
+      <div class="card"><div class="row"><input type="search" id="q" placeholder="🔍 Search by keyword… (press Enter to save to history)" oninput="debounce()" onkeydown="if(event.key=='Enter')refresh(true)">
+        <select id="sort" class="hide"></select></div><div id="list"></div></div>
+    </main>
+  </div>
+</div>
+<div id="modal" onclick="if(event.target==this)closeM()"><div class="card" id="mbody"></div></div>
+<script src="app.js"></script></body></html>
